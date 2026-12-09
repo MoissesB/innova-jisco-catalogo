@@ -4,7 +4,7 @@
   const portal = 'https://innova-boutique.com';
   const parentOrigin = (()=>{try{const ref=new URL(document.referrer);return /^(localhost|127\.0\.0\.1)$/.test(ref.hostname)?ref.origin:portal}catch{return portal}})();
   if(window.parent===window && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
-    location.replace(`${portal}/jisco/${location.hash}`);
+    location.replace(`${portal}/jisco/${location.search}${location.hash}`);
     return;
   }
   const copy = {
@@ -46,7 +46,7 @@
     {id:'sostenibilidad',image:'assets/campaigns/lightup-horizontal.jpg',source:'https://www.jiscoeyewear.com/sostenibilidad',category:{es:'COMPROMISO',en:'COMMITMENT',fr:'ENGAGEMENT'},title:{es:'Sostenibilidad en materiales, embalaje y logística',en:'Sustainability across materials, packaging and logistics',fr:'Durabilité : matériaux, emballage et logistique'},summary:{es:'Una lectura de las decisiones que JISCO explica en su página de sostenibilidad.',en:'A closer look at the choices JISCO explains on its sustainability page.',fr:'Un regard sur les choix expliqués par JISCO dans sa page de durabilité.'},paragraphs:{es:['En su información oficial, JISCO destaca el bioacetato y las lentes de demostración biodegradables entre sus decisiones sobre materiales. También describe fundas de tejido reciclado RPET, bolsas protectoras compostables y estuches planos para el embalaje.','La marca indica que usa cajas reciclables o reutilizadas y cinta de papel en logística. Estas son declaraciones de JISCO sobre sus prácticas; la página oficial ofrece el contexto y los detalles vigentes de cada compromiso.'],en:['In its official information, JISCO highlights bio-acetate and biodegradable demonstration lenses among its material choices. It also describes recycled RPET fabric pouches, compostable protective bags and flat-packed cases for packaging.','The brand says it uses recyclable or reused boxes and paper tape in logistics. These are JISCO’s statements about its practices; its official page provides the current context and details for each commitment.'],fr:['Dans ses informations officielles, JISCO met en avant le bio-acétate et les verres de démonstration biodégradables parmi ses choix de matériaux. La marque décrit aussi des pochettes en tissu RPET recyclé, des sacs de protection compostables et des étuis à plat.','Elle indique utiliser des cartons recyclables ou réutilisés et du ruban adhésif en papier pour la logistique. Il s’agit des déclarations de JISCO ; sa page officielle présente le contexte et les détails actuels de ces engagements.']}}
   ];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let lang = localStorage.getItem('jisco-lang') || 'es';
+  let lang = window.INNOVA_LANGUAGE.locale;
   if (!copy[lang]) lang = 'es';
   let catalog = [];
   let activeProduct = null;
@@ -82,7 +82,7 @@
   const slug = model => model.slug || model.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 
   function setLanguage(next){
-    lang=copy[next]?next:'es'; localStorage.setItem('jisco-lang',lang); document.documentElement.lang=lang;
+    lang=copy[next]?next:'es'; localStorage.setItem('jisco-lang',lang); window.INNOVA_LANGUAGE.set(lang); document.documentElement.lang=lang;
     $$('#language').forEach(el=>el.value=lang);
     $$('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
     $('#searchInput').placeholder=t('search');$('#language').setAttribute('aria-label',t('language'));
