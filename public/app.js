@@ -177,6 +177,7 @@
     if(!model||!variant)return;
     const quantity=Math.max(1,Math.min(999,Number(requestedQuantity)||1));
     const item={brand:'jisco',productId:model.source_id,model:model.name,name:model.name,sku:variant.sku,color:variant.color_name,quantity,key:`jisco:${variant.source_id}`,image:variantImage(variant),material:(variant.materials||[]).join(' · '),measurements:Object.entries(variant.measurements||{}).map(([k,v])=>`${k}: ${v}`).join(' · '),sourceUrl:variant.source_url};
+    if(window.INNOVA_CUSTOMER_CATALOG?.enabled){window.INNOVA_CUSTOMER_CATALOG.add(item).then(r=>{if(r.status==='added')toast(t('added'));}).catch(()=>toast(({es:'No se pudo añadir. Inténtalo de nuevo.',en:'Could not add this frame. Please try again.',fr:'Impossible d’ajouter cette monture. Veuillez réessayer.'})[document.documentElement.lang]||'Inténtalo de nuevo.'));return;}
     if(window.parent!==window){window.parent.postMessage({type:'innova-boutique:add-item',item},parentOrigin)}
     else {
       const key='innova-boutique-order-v1';
